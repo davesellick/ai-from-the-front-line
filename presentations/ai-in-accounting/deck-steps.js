@@ -22,6 +22,25 @@
   const params = new URLSearchParams(location.search);
   const allSteps = params.get('steps') === 'all';
   if (allSteps) document.documentElement.classList.add('nx-final');
+  /* Statement slides: wrap the headline so it is revealed the way the cover title is. */
+  stage.querySelectorAll(':scope > section').forEach((slide) => {
+    const part = (slide.dataset.label || '').startsWith('Part ·');
+    if (!part && !['Agility', 'Client dashboards intro', 'Sidgrove Intelligence', 'One thing this week', 'Thank you'].includes(slide.dataset.label)) return;
+    const head = slide.querySelector('h2.display');
+    if (!head) return;
+    const wash = document.createElement('span');
+    wash.className = 'mx-sweep';
+    wash.append(...head.childNodes);
+    head.append(wash);
+    if (part || slide.dataset.label === 'One thing this week') {
+      const rings = document.createElement('div');
+      rings.className = 'mx-rings'; rings.setAttribute('aria-hidden', 'true');
+      rings.innerHTML = '<i></i><i></i><i></i>';
+      slide.prepend(rings);
+    }
+  });
+  /* --n numbers items that come in one after another. */
+  stage.querySelectorAll('.way-tools, .way-others, .oe-wave, .oe-stack').forEach((list) => [...list.children].forEach((el, n) => el.style.setProperty('--n', n)));
   const startStep = params.has('step') ? Number(params.get('step')) : null;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const NEXT = new Set(['ArrowRight', 'PageDown', ' ', 'Spacebar']);
