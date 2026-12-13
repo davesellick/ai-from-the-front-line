@@ -1403,6 +1403,39 @@ deck-stage { background: #0a0a0a; }
 .rd-row .auto, .rd-row .lol, .cover-chips .cs b, .cs b, .kb-rowk i.w, .kb-rowk i.space, .ph-drop-hdr span, .xl-grid span.h { font-size: 17px; }
 .mv-formula s, .mv-formula { font-size: 19px; }
 </style>
+<style>
+.just-type .jt-orbit,.just-type .jt-orbit::before,.just-type .jt-orbit::after{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:1120px;aspect-ratio:1;border:2px solid #a8b0f821;border-radius:50%;
+}
+.just-type .jt-orbit::before,.just-type .jt-orbit::after{content:"";width:780px;border-color:#d0f8b016}
+.just-type .jt-orbit::after{width:1490px;border-color:#a8b0f817}
+.just-type h2.display{font-size:104px;line-height:1.08}
+.just-type h2.display em{display:inline-block;font-size:153px;margin-top:12px}
+.just-type .jt-chat{position:relative;width:1140px;background:#fff;color:var(--ink);border-radius:42px;padding:32px 42px 38px;margin:65px 0 10px;text-align:left;box-shadow:0 30px 70px #080a2740}
+.just-type svg{width:32px;height:32px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.jt-file{display:flex;align-items:center;gap:10px;background:var(--periwinkle-50);color:var(--periwinkle-700);width:fit-content;border-radius:16px;padding:10px 18px;font-size:25px;font-weight:600}
+.jt-text{margin-top:25px;font-size:41px;letter-spacing:-.025em;line-height:1.25;min-height:52px;font-weight:500}
+.just-type .jt-send{position:absolute;bottom:30px;right:32px;background:var(--green);padding:15px;border-radius:50%;width:68px;height:68px}
+.just-type strong{color:var(--green)}
+.jt-tools>div{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--tilt));color:var(--periwinkle);text-align:center}
+.jt-tools>div:nth-child(3n+1){color:var(--green)}
+.just-type .jt-tools svg{width:78px;height:78px;padding:18px;background:#ffffff0f;border:2px solid #ffffff24;border-radius:28px;display:block}
+.jt-tools span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;margin-top:10px;font-size:24px;font-weight:600;opacity:0}
+@keyframes jtSpread{0%{opacity:0;translate:calc((960px - var(--x)) * .16) calc((540px - var(--y)) * .04);scale:.6}20%,60%{opacity:1;translate:calc((960px - var(--x)) * .14) calc((540px - var(--y)) * .035)}100%{translate:0 0}}
+@keyframes jtLabel{0%,100%{opacity:0}20%,75%{opacity:1}}
+@keyframes jtHide{to{opacity:0}}
+@keyframes jtPress{50%{scale:.8;background:var(--periwinkle)}}
+@media screen and (prefers-reduced-motion:no-preference){
+  .just-type[data-deck-active] .jt-tools>div{animation:jtSpread 2.3s var(--wait) var(--nx-ease) backwards}
+  .just-type[data-deck-active] .jt-tools span{animation:jtLabel 1.9s var(--wait) both}
+  .just-type[data-deck-active] h2 em{animation:nxBlur .75s 1.15s var(--nx-ease) backwards}
+  .just-type[data-deck-active] .jt-file{animation:nxPop .45s 2.05s backwards}
+  .just-type[data-deck-active] .jt-send{animation:jtPress .35s 4.25s backwards}
+  html:not(.nx-final) .just-type[data-deck-active] .jt-text span:after{content:"";display:inline-block;height:1em;border-left:3px solid var(--periwinkle-700);vertical-align:-.13em;animation:nxBlink .65s 7, jtHide .1s 4.55s forwards}
+}
+.just-type .jt-file{white-space:nowrap}
+.just-type .fill{transform:translateY(-32px)}
+</style>
 </head>
 <body>
 
@@ -1936,6 +1969,30 @@ deck-stage { background: #0a0a0a; }
   <div class="frame"><div class="topbar"><span class="page-chip"></span></div><div class="fill center-y" style="align-items:center;text-align:center"><span class="lv-pill" data-slam><i></i>Live</span><h2 class="display" style="font-size:180px"><em>Connectors.</em></h2>
     <div class="lv-steps" data-fade style="--d:.7s"><span class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Chat</span><span class="done"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Cowork and Skills</span><span class="now"><i>3</i>Connectors</span><span><i>4</i>Agentic</span><span><i>5</i>Build</span></div></div></div>
 </section>
+  <section class="slide ink just-type" data-label="Just type what you want">
+    <div class="jt-orbit" aria-hidden="true"></div>
+    <div class="jt-tools" aria-hidden="true">
+      <div style="--x:352px;--y:100px;--tilt:-9deg;--wait:0ms"><svg viewBox="0 0 24 24"><path d="M2 18V5q0-2 2-2h5l3 3h8q2 0 2 2v10q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></svg><span>Projects</span></div>
+      <div style="--x:116px;--y:352px;--tilt:-14deg;--wait:85ms"><svg viewBox="0 0 24 24"><path d="m10 14 4-4m-6 1-3 3a4 4 0 0 0 6 6l3-3m2-4 3-3a4 4 0 0 0-6-6l-3 3"/></svg><span>Connectors</span></div>
+      <div style="--x:114px;--y:682px;--tilt:10deg;--wait:170ms"><svg viewBox="0 0 24 24"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 7 7M3 10h14M10 3q-6 7 0 14 6-7 0-14Z"/></svg><span>Research</span></div>
+      <div style="--x:380px;--y:916px;--tilt:7deg;--wait:255ms"><svg viewBox="0 0 24 24"><path d="M3 3h18v18H3ZM3 8h18M9 8v13m4-9h5m-5 4h3"/></svg><span>Artifacts</span></div>
+      <div style="--x:1568px;--y:100px;--tilt:9deg;--wait:0ms"><svg viewBox="0 0 24 24"><path d="M4 10a9 9 0 1 1 1 7M4 4v6h6m3-3v6l4 2"/></svg><span>Memory</span></div>
+      <div style="--x:1804px;--y:352px;--tilt:14deg;--wait:85ms"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8ZM14 10h4v4h-4ZM6 16h4v4H6Z"/></svg><span>Skills</span></div>
+      <div style="--x:1806px;--y:682px;--tilt:-10deg;--wait:170ms"><svg viewBox="0 0 24 24"><path d="M2 3h20v18H2ZM2 8h20M8 8v13m-6-6h20m-7-7v13"/></svg><span>Excel & Chrome</span></div>
+      <div style="--x:1540px;--y:916px;--tilt:-7deg;--wait:255ms"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18m-14 5 3 3 6-5"/></svg><span>Scheduled tasks</span></div>
+    </div>
+    <div class="frame">
+      <div class="topbar"><span class="page-chip"></span></div>
+      <div class="fill center-y" style="align-items:center;text-align:center">
+        <h2 class="display">You don't need to learn the features.<br><em>Just type what you want.</em></h2>
+        <div class="jt-chat" data-rise style="--d:1.8s">
+          <div class="jt-file"><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h4"/></svg>Sample lease.pdf</div>
+          <div class="jt-text"><span data-type="Summarise this lease and flag the break clauses" data-type-delay="2360" data-type-speed="38">Summarise this lease and flag the break clauses</span></div>
+          <svg class="jt-send" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
   <section class="slide paper-soft" data-label="Spreadsheets">
 
 
@@ -4027,6 +4084,7 @@ deck-stage { background: #0a0a0a; }
 {"say": ["MCP: the plumbing that plugs a model straight into your apps - Xero, Slack, the inbox. Powerful, and the bit to be most careful with. Reading is one thing; giving it write access to the ledger is another. And anything it reads, a document, an email, a web page, can carry instructions it will follow: prompt injection. I let it read; I do not let it post."], "ask": "'The connectors are sandboxed.' The connector is; the model's judgement about what it just read is not."},
 {"say": ["API: code calls the software with one fixed request, the same every run. That is what recurring connections that have to be correct run on.", "MCP: the AI is handed a menu of requests and picks one each time. In Claude these are called connectors. Fine for an ad hoc pull, not for anything mission critical."]},
 {"say": ["Demo 3 of 5. A connector pulling data into a chat.", "Read only, demo or anonymised data."]},
+{"say":["You don't need to remember Cowork, Skills or connectors. Just talk to it."]},
 {"say": ["AI in spreadsheets is really a form of Cowork."]},
 {"say": ["Demo 4 of 5. The loop from the Agentic AI slide doing the work: a spreadsheet, a visual, an artifact, then slides.", "Demo or anonymised data only."]},
 {"say": ["Dictation. Acapella, my own: talk instead of type, in any app, transcribed on this machine first. Aqua Voice and Wispr Flow are the big cloud ones, superwhisper another on-device option. This is the single biggest everyday win."]},
