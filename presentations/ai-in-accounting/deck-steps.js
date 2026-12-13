@@ -32,12 +32,6 @@
     wash.className = 'mx-sweep';
     wash.append(...head.childNodes);
     head.append(wash);
-    if (part || slide.dataset.label === 'One thing this week') {
-      const rings = document.createElement('div');
-      rings.className = 'mx-rings'; rings.setAttribute('aria-hidden', 'true');
-      rings.innerHTML = '<i></i><i></i><i></i>';
-      slide.prepend(rings);
-    }
   });
   /* --n numbers items that come in one after another. */
   stage.querySelectorAll('.way-tools, .way-others, .oe-wave, .oe-stack').forEach((list) => [...list.children].forEach((el, n) => el.style.setProperty('--n', n)));
