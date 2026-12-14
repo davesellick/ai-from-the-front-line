@@ -29,6 +29,10 @@ Built on 23 November 2026 from Auto Bank Wreck (the base, its look and its notes
 - Slide 2: fill the three answer boxes from the questionnaire. It was moved up from the end on 14 December 2026 so the session opens by checking in on what the team wants.
 - The five demos, in order: Chat (14), Cowork and Skills (16), Connectors (19), Agentic (22), Build (32). Each is the same live slide with the run of five along the bottom. The chips on 14 and 22 name what is shown; change them to suit. Demo or anonymised data only.
 
+## Favicon and link previews
+
+Added 14 December 2026. `favicon.svg` is the Sidgrove mark in green on ink, with `apple-touch-icon.png` made from it. The description and the link preview tags are in the head of `index.html`. `images/share.png` is the preview image, a 1200 by 675 capture of the cover, so retake it if the cover changes.
+
 ## Motion
 
 One click moves one slide and each slide builds itself in about a second. The big serif titles come into focus like any other headline; the gradient wash on them was taken out on 14 December 2026. `deck-steps.js` in this folder drives the builds and the motion styles are in `<style id="aia-motion">` near the end of `index.html`. Add `?steps=manual` to the address for one click per step, or `?steps=all` to open every slide finished (use that for screenshots and printing).
